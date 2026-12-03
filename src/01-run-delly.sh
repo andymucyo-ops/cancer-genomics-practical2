@@ -5,7 +5,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --mem=48G
 #SBATCH --cpus-per-task=6
-#SBATCH --time=03:00:00
+#SBATCH --time=04:00:00
 #SBATCH --account=class-407009-ws-2026
 #SBATCH --output=/data/users/ankunzimana/cancer-genomics-practical2/logs/out/01_%x_%j.out
 #SBATCH --error=/data/users/ankunzimana/cancer-genomics-practical2/logs/err/01_%x_%j.err
