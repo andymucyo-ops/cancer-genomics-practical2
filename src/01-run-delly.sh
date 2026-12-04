@@ -5,7 +5,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --mem=48G
 #SBATCH --cpus-per-task=6
-#SBATCH --time=04:00:00
+#SBATCH --time=05:00:00
 #SBATCH --account=class-407009-ws-2026
 #SBATCH --output=/data/users/ankunzimana/cancer-genomics-practical2/logs/out/01_%x_%j.out
 #SBATCH --error=/data/users/ankunzimana/cancer-genomics-practical2/logs/err/01_%x_%j.err
@@ -16,7 +16,7 @@ set -euo pipefail
 TUMOR="/data/courses/cancergenomics/2026/bam/AD2881.recal.bam"
 CONTROL="/data/courses/cancergenomics/2026/bam/AD2882.recal.bam"
 WORKDIR="/data/users/ankunzimana/cancer-genomics-practical2"
-OUT_DIR="/data/users/ankunzimana/cancer-genomics-practical2/outputs/delly"
+OUT_DIR="/data/users/ankunzimana/cancer-genomics-practical2/results/delly"
 DELLY_SIF="/data/courses/cancergenomics/2026/containers/delly.sif"
 REF_FASTA="/data/courses/cancergenomics/2026/references/Homo_sapiens_assembly38.fasta"
 
