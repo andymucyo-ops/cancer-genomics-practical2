@@ -33,7 +33,7 @@ apptainer exec --bind /data $DELLY_SIF delly sr \
 printf "AD2881\ttumor\nAD2882\tcontrol\n" > "$OUT_DIR/samples.tsv"
 
 #run somatic filtering
-apptainer exec --bind /data $DELLY_SIF filter \
+apptainer exec --bind /data $DELLY_SIF delly filter \
     -f somatic \
     -o $OUT_DIR/delly.somatic.bcf \
     -s $OUT_DIR/samples.tsv \
