@@ -28,7 +28,6 @@ MIN_NHET=15            # facets-suite default
 SEED=100               # fixed for reproducibility
 
 cd "$WORKDIR"
-mkdir -p "$OUT_DIR" "$WORKDIR/logs/out" "$WORKDIR/logs/err"
 
 command -v apptainer >/dev/null 2>&1 || {
     echo "[ERROR] apptainer not found" >&2; exit 1; }
