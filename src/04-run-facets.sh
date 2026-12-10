@@ -3,9 +3,9 @@
 #SBATCH --partition=pibu_el8
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --mem=16G
-#SBATCH --cpus-per-task=1
-#SBATCH --time=02:00:00
+#SBATCH --mem=64G
+#SBATCH --cpus-per-task=2
+#SBATCH --time=04:00:00
 #SBATCH --account=class-407009-ws-2026
 #SBATCH --output=/data/users/ankunzimana/cancer-genomics-practical2/logs/out/04_%x_%j.out
 #SBATCH --error=/data/users/ankunzimana/cancer-genomics-practical2/logs/err/04_%x_%j.err
