@@ -15,7 +15,7 @@
 set -euo pipefail
 
 WORKDIR="/data/users/ankunzimana/cancer-genomics-practical2"
-OUT_DIR="$WORKDIR/results/facets"
+RESULTS_DIR="$WORKDIR/results"
 FACETS_SIF="/data/courses/cancergenomics/2026/containers/facets-suite-dev.img"
 SNP_PILEUP="/data/courses/cancergenomics/2026/facets/AD2881__AD2882.snp_pileup.gz"
 
@@ -27,7 +27,13 @@ CVAL=500               # pass 2: more sensitive, seeded with pass-1 dipLogR
 MIN_NHET=15            # facets-suite default
 SEED=100               # fixed for reproducibility
 
-cd "$WORKDIR"
+# The wrapper treats --directory as relative to the working directory and
+# appends the sample ID, so output lands in results/facets/<SAMPLE_ID>
+OUT_NAME="facets"
+OUT_DIR="$RESULTS_DIR/$OUT_NAME/$SAMPLE_ID"
+
+mkdir -p "$RESULTS_DIR" "$WORKDIR/logs/out" "$WORKDIR/logs/err"
+cd "$RESULTS_DIR"
 
 command -v apptainer >/dev/null 2>&1 || {
     echo "[ERROR] apptainer not found" >&2; exit 1; }
@@ -46,7 +52,7 @@ echo "[INFO] Pileup lines (incl. header): $(zcat "$SNP_PILEUP" | wc -l)"
 apptainer exec --bind /data "$FACETS_SIF" run-facets-wrapper.R \
     --counts-file "$SNP_PILEUP" \
     --sample-id "$SAMPLE_ID" \
-    --directory "$OUT_DIR" \
+    --directory "$OUT_NAME" \
     --genome "$GENOME" \
     --purity-cval "$PURITY_CVAL" \
     --cval "$CVAL" \
@@ -54,6 +60,8 @@ apptainer exec --bind /data "$FACETS_SIF" run-facets-wrapper.R \
     --min-nhet "$MIN_NHET" \
     --seed "$SEED" \
     --everything
+
+[[ -d "$OUT_DIR" ]] || { echo "[ERROR] Output not found: $OUT_DIR" >&2; exit 1; }
 
 echo "[DONE] FACETS finished: $OUT_DIR"
 ls -lh "$OUT_DIR"
